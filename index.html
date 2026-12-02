@@ -113,6 +113,16 @@ h1{animation:h1In 1.8s cubic-bezier(.16,.84,.24,1) 1.1s both}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.logo,.ctl,.kicker,h1,.at>span,.at img,.at a::before{animation:none}.at img{opacity:.62}.at a::before{opacity:.62}.rv{opacity:1;transform:none;transition:none}}
 footer h2{margin-bottom:0}
+.see{margin-bottom:clamp(34px,6vh,60px)}
+.see-l{font-weight:300;font-size:clamp(13px,1.3vw,16px);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:18px;text-shadow:var(--ts)}
+.aw,.aw:hover,.aw:focus,.aw:active,.aw:visited{--lh:clamp(20px,2.6vw,38px);position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:calc(var(--lh)*.34);color:var(--fg);text-decoration:none;border:0;outline-offset:8px}
+.aw{opacity:.62}
+.aw::before{content:"";position:absolute;inset:-60% -14% -75% -14%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(8,24,38,.17),rgba(8,24,38,.08) 50%,rgba(8,24,38,.025) 78%,rgba(8,24,38,0))}
+.aw-mark{display:block;width:calc(var(--lh)*2.0946);height:var(--lh);fill:currentColor;flex:none}
+.aw-wm{display:block;width:calc(var(--lh)*var(--wk,9.6));height:calc(var(--lh)*var(--wh,1.2));background:currentColor;flex:none}
+.aw-fb{font:700 var(--lh)/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.01em}
+.aw:not(.ok) .aw-wm{display:none}
+.aw.ok .aw-fb{display:none}
 </style>
 </head>
 <body>
@@ -162,6 +172,10 @@ footer h2{margin-bottom:0}
   </div>
 
   <footer id="contact">
+    <div class="see">
+      <div class="see-l">sea also</div>
+      <a class="aw" href="https://alternatiwave.com" aria-label="alternatiwave"><svg class="aw-mark" viewBox="0 0 155 74" aria-hidden="true"><polygon points="0,74 28,0 43,0 63.5,54.2 84,0 99,0 119.5,54.2 140,0 155,0 127,74 112,74 91.5,19.8 71,74 56,74 35.5,19.8 15,74"/></svg><span class="aw-wm" aria-hidden="true"></span><span class="aw-fb" aria-hidden="true">alternatiwave</span></a>
+    </div>
     <h2>catch my brainwave</h2>
     <div class="social">
       <a href="https://www.linkedin.com/in/greatmilan" target="_blank" rel="noopener">LinkedIn</a>
@@ -177,7 +191,7 @@ footer h2{margin-bottom:0}
 <script>
 (function(){
   /* entrance: footer content reveals as it scrolls into view */
-  (function(){var els=document.querySelectorAll('footer h2,footer .mailwrap,footer .back,footer .social,footer .copy');
+  (function(){var els=document.querySelectorAll('footer .see,footer h2,footer .mailwrap,footer .back,footer .social,footer .copy');
     els.forEach(function(e,i){e.classList.add('rv');e.style.transitionDelay=(i*.12)+'s'});
     var f=document.querySelector('footer');
     if(!('IntersectionObserver' in window)||!f){els.forEach(function(e){e.classList.add('in')});return}
@@ -516,6 +530,39 @@ footer h2{margin-bottom:0}
     if(avail<150)l.classList.remove('swap')}
   function q(){if(!raf)raf=requestAnimationFrame(fit)}
   addEventListener('resize',q);if(window.ResizeObserver){new ResizeObserver(q).observe(c)}fit()})();
+</script>
+<script>
+/* alternatiwave wordmark: same optical letter spacing as on the alternatiwave page */
+(function(){try{(function(){
+var F='700 100px "Helvetica Neue",Helvetica,Arial,sans-serif',word='alternatiwave',OX=60,BASE=150,CW=260,CH=220;
+var cv=document.createElement('canvas');cv.width=CW;cv.height=CH;var cx=cv.getContext('2d',{willReadFrequently:true});
+function prof(ch){cx.clearRect(0,0,CW,CH);cx.font=F;cx.fillStyle='#000';cx.textBaseline='alphabetic';cx.fillText(ch,OX,BASE);
+ var d=cx.getImageData(0,0,CW,CH).data,L=[],R=[],top=CH,x,y;
+ for(y=0;y<CH;y++){var l=-1,r=-1;for(x=0;x<CW;x++){if(d[(y*CW+x)*4+3]>110){if(l<0)l=x;r=x+1}}
+  L.push(l<0?null:l-OX);R.push(r<0?null:r-OX);if(l>=0&&y<top)top=y}
+ return {L:L,R:R,top:top}}
+var P=word.split('').map(function(c){return prof(c==='i'?'\u0131':c)}),Pi=prof('i'),g=3,cap=9,mn=1.2,pos=[0],k,y,i;
+for(k=0;k<P.length;k++)if(P[k].top===CH)return;
+for(k=1;k<P.length;k++){
+ var A=P[k-1].R,B=P[k].L,rows=[];
+ for(y=0;y<CH;y++)if(A[y]!==null&&B[y]!==null)rows.push(B[y]-A[y]);
+ var lo=-Math.min.apply(null,rows)+mn,hi=lo+300,d=lo;
+ var f=function(v){var s=0;for(i=0;i<rows.length;i++)s+=Math.min(cap,v+rows[i]);return s/rows.length};
+ if(f(lo)<g){for(var it=0;it<30;it++){var m=(lo+hi)/2;if(f(m)<g)lo=m;else hi=m}d=(lo+hi)/2}
+ pos.push(pos[k-1]+d)}
+function mnL(p){var v=1e9;p.L.forEach(function(a){if(a!==null&&a<v)v=a});return v}
+function mxR(p){var v=-1e9;p.R.forEach(function(a){if(a!==null&&a>v)v=a});return v}
+var ink0=mnL(P[0]),E=pos[P.length-1]+mxR(P[P.length-1])-ink0,s=1000/E,topMin=P[word.indexOf('t')].top,
+asc=(BASE-topMin)*s,Hh=Math.ceil(asc+10),base=asc+4,svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 "+Hh+"' preserveAspectRatio='none'>";
+var ti=word.indexOf('i'),Pt=P[word.indexOf('t')],dy=Pi.top,dn=dy;while(dn<CH&&Pi.L[dn]!==null)dn++;var sr=Math.round((P[ti].top+BASE)/2),dL=P[ti].L[sr],dR=P[ti].R[sr],dH=dR-dL;var nt=Pt.top;dH=Math.max(2,Math.min(dH,P[ti].top-nt-(dR-dL)*.35));
+var li=word.indexOf('l'),lr=Math.round((P[li].top+BASE)/2),lL=P[li].L[lr],lR=P[li].R[lr];
+function lSvg(q){return "<rect x='"+((pos[q]+lL-ink0)*s).toFixed(2)+"' y='"+(base-(BASE-Pt.top)*s).toFixed(2)+"' width='"+((lR-lL)*s).toFixed(2)+"' height='"+((BASE-Pt.top)*s).toFixed(2)+"' fill='black'/>"}
+function dotSvg(q){var X=((pos[q]+dL-ink0)*s).toFixed(2),Wd=((dR-dL)*s).toFixed(2),T=P[ti].top;return "<rect x='"+X+"' y='"+(base-(BASE-nt)*s).toFixed(2)+"' width='"+Wd+"' height='"+(dH*s).toFixed(2)+"' fill='black'/><rect x='"+X+"' y='"+(base-(BASE-T)*s).toFixed(2)+"' width='"+Wd+"' height='"+((BASE-T)*s).toFixed(2)+"' fill='black'/>"}
+for(k=0;k<P.length;k++)svg+="<text x='"+((pos[k]-ink0)*s).toFixed(2)+"' y='"+base.toFixed(2)+"' font-family='Helvetica Neue,Helvetica,Arial,sans-serif' font-weight='700' font-size='"+(100*s).toFixed(2)+"' fill='black'>"+(word[k]==='i'||word[k]==='l'?'':word[k])+"</text>"+(word[k]==='i'?dotSvg(k):word[k]==='l'?lSvg(k):'');
+svg+='</svg>';
+var u='url("data:image/svg+xml;utf8,'+encodeURIComponent(svg)+'") 0 0/100% 100% no-repeat',wm=document.querySelector('.aw-wm'),aw=document.querySelector('.aw');
+if(wm&&aw){wm.style.webkitMask=u;wm.style.mask=u;aw.style.setProperty('--wk',(1000/asc).toFixed(4));aw.style.setProperty('--wh',(Hh/asc).toFixed(4));aw.classList.add('ok')}
+})()}catch(err){}})();
 </script>
 </body>
 </html>
