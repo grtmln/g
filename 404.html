@@ -20,6 +20,7 @@
   --top:rgba(0,20,35,.3);--bot:rgba(0,20,35,.5);--pill:rgba(0,25,40,.35);--pillfg:#04202e;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+html,body{overscroll-behavior:none}
 html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
 body{background:#050b10;color:var(--fg);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:color .8s}
 #sea{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;z-index:0;background:linear-gradient(#16242d,#060c11 60%,#03070a)}
@@ -77,6 +78,10 @@ html.presence header:hover{opacity:1}
 html.presence header:has(:focus-visible){opacity:1}
 html.presence #brain{transition:opacity 1.4s ease}
 html.presence #brain.on{opacity:.3}
+/* content cannot be selected or dragged with the cursor */
+html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img,svg,a{-webkit-user-drag:none;user-drag:none}
+::selection{background:transparent}
 h1{text-shadow:0 6px 46px rgba(0,18,32,.17)}
 :root[data-theme="night"] h1{text-shadow:0 6px 46px rgba(0,0,0,.26)}
 header::before{content:"";position:absolute;left:0;right:0;top:0;bottom:-30px;z-index:-1;pointer-events:none;opacity:var(--hb,0);visibility:hidden;background:linear-gradient(var(--top),transparent);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);-webkit-mask-image:linear-gradient(#000 58%,transparent);mask-image:linear-gradient(#000 58%,transparent)}
@@ -521,5 +526,6 @@ footer h2{margin-bottom:0}
   function q(){if(!raf)raf=requestAnimationFrame(fit)}
   addEventListener('resize',q);if(window.ResizeObserver){new ResizeObserver(q).observe(c)}fit()})();
 </script>
+<script>[].forEach.call(document.querySelectorAll("img,a"),function(e){e.draggable=false})</script>
 </body>
 </html>
