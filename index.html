@@ -819,5 +819,45 @@ wake();
  },{passive:true});
 })();
 </script>
+<script>
+/* optical left alignment: every logo and text block starts with its ink exactly on the page margin */
+(function(){
+ var cx=document.createElement('canvas').getContext('2d');
+ function bearing(el){
+  var cs=getComputedStyle(el),t=(el.textContent||'').trim(),ch=t.charAt(0);
+  if(!ch)return 0;
+  if(cs.textTransform==='uppercase')ch=ch.toUpperCase();else if(cs.textTransform==='lowercase')ch=ch.toLowerCase();
+  cx.font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
+  return -cx.measureText(ch).actualBoundingBoxLeft;
+ }
+ function inkLeft(img){
+  try{
+   var nw=img.naturalWidth||+img.getAttribute('width'),nh=img.naturalHeight||+img.getAttribute('height');
+   if(!nw||!nh)return 0;
+   var W=720,H=Math.max(1,Math.round(W*nh/nw)),c=document.createElement('canvas');c.width=W;c.height=H;
+   var g=c.getContext('2d');g.drawImage(img,0,0,W,H);
+   var d=g.getImageData(0,0,W,H).data;
+   for(var x=0;x<W;x++){for(var y=0;y<H;y++){if(d[(y*W+x)*4+3]>40)return x/W*img.getBoundingClientRect().width}}
+  }catch(e){}
+  return 0;
+ }
+ function run(){
+  [['.kicker'],['h1'],['.at>span'],['.see-l'],['footer h2'],['.social'],['.copy']].forEach(function(a){
+   var el=document.querySelector(a[0]);if(!el)return;
+   var node=a[0]==='.social'?el.firstElementChild:el;
+   el.style.marginLeft=(-bearing(node)).toFixed(2)+'px';
+  });
+  [['.logo .l1'],['.logo .l2'],['.see-logos .gv img']].forEach(function(a){
+   var im=document.querySelector(a[0]);if(!im)return;
+   var o=inkLeft(im).toFixed(2)+'px';
+   if(a[0].indexOf('.logo')===0)im.style.left='-'+o;else im.style.marginLeft='-'+o;
+  });
+ }
+ var t;function later(){clearTimeout(t);t=setTimeout(run,120)}
+ run();
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);
+ window.addEventListener('load',run);window.addEventListener('resize',later);
+})();
+</script>
 </body>
 </html>
